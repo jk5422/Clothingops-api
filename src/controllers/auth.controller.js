@@ -89,7 +89,7 @@ const refreshToken = async (req, res) => {
         res.cookie('refreshToken', newRefreshToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'Strict', // CSRF protection use 'None' if frontend is different domain
+            sameSite: 'none', // CSRF protection use 'None' if frontend is different domain
             maxAge: process.env.JWT_REFRESH_EXPIRES_IN // 2 hours
         });
 

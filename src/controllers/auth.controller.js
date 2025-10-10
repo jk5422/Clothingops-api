@@ -1,20 +1,21 @@
 const User = require("../models/User");
+const Role = require("../models/Role");
 const bycrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { createAccessToken, createRefreshToken, verifyRefreshToken } = require("../utils/token");
 
 const registerUser = async (req, res) => {
-    const { name, email, password } = req.body;
+    const { name, email, password, role, age } = req.body;
     try {
         // Check if user already exists
         const existingUser = await User.findOne({ email });
         if (existingUser) {
-            return res.status(400).json({ message: 'User already exists' });
+            return res.status(400).json({ message: 'User already exists !' });
         }
         // Hash password
         const hashedPassword = await bycrypt.hash(password, 10);
         // Create new user
-        const newUser = new User({ name, email, password: hashedPassword });
+        const newUser = new User({ name, email, password: hashedPassword, role, age });
         await newUser.save();
         res.status(201).json({ message: 'User registered successfully' });
     } catch (error) {
@@ -121,4 +122,21 @@ const logoutUser = async (req, res) => {
     }
 }
 
-module.exports = { registerUser, loginUser, refreshToken, logoutUser };
+const createRole = async (req, res) => {
+    try {
+        const { name } = req.body;
+        const existingRole = await Role.findOne({ name });
+        if (existingRole) {
+            return res.status(400).json({ message: 'Role already exists' });
+        }
+        const newRole = new Role({ name });
+        await newRole.save();
+        res.status(201).json({ message: 'Role created successfully', role: newRole });
+    }
+    catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Server error', error: error });
+    }
+}
+
+module.exports = { registerUser, loginUser, refreshToken, logoutUser, createRole };

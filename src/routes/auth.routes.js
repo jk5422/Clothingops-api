@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const router = Router();
-const { registerUser, loginUser, refreshToken, logoutUser } = require('../controllers/auth.controller');
+const { registerUser, loginUser, refreshToken, logoutUser, createRole } = require('../controllers/auth.controller');
 
 /**
  * @swagger
@@ -134,5 +134,7 @@ router.post('/refresh-token', refreshToken);
  */
 
 router.post('/logout', logoutUser);
+
+router.post('/createRole', createRole)
 
 module.exports = router;

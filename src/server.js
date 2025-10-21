@@ -2,6 +2,8 @@ require('dotenv').config();
 const app = require('./app');
 const connectDB = require('./config/db');
 const mongoose = require('mongoose');
+const xlsx = require('xlsx');
+const multer = require('multer');
 
 const PORT = process.env.PORT || 5000;
 let server;
@@ -59,3 +61,16 @@ if (process.env.NODE_ENV === 'dev' || process.env.NODE_ENV === 'development') {
         process.kill(process.pid, 'SIGUSR2');
     });
 }
+
+
+// const workbook = xlsx.readFile('./Book1.xlsx');
+// console.log(workbook, "workbook")
+
+// const sheetname = workbook.SheetNames[0];
+// console.log(sheetname, workbook.SheetNames, "sheetnames")
+
+// const worksheet = workbook.Sheets[sheetname]
+// console.log(worksheet, "worksheet")
+
+// const data = xlsx.utils.sheet_to_json(worksheet)
+// console.log(data, "data of sheet")

@@ -7,6 +7,7 @@ const logger = require('./middlewares/logger');
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./config/swagger");
 const cookieParser = require('cookie-parser');
+const multer = require('multer');
 
 const app = express(); // initialize express app
 app.use(helmet()); // for setting various HTTP headers for app security

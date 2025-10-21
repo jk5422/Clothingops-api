@@ -10,7 +10,7 @@ const registerUser = async (req, res) => {
         // Check if user already exists
         const existingUser = await User.findOne({ email });
         if (existingUser) {
-            return res.status(400).json({ message: 'User already exists !' });
+            return res.status(400).json({ message: 'User already exists with same email!' });
         }
         // Hash password
         const hashedPassword = await bycrypt.hash(password, 10);

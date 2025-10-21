@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const router = Router();
-const { getProducts, getProductById, createProduct } = require('../controllers/product.controller');
+const { getProducts, getProductById, createProduct, findProducts } = require('../controllers/product.controller');
 const { body } = require("express-validator");
 const validateRequest = require('../middlewares/expressValidator');
 const { default: authorize } = require('../middlewares/auth');
@@ -47,6 +47,10 @@ router.post('/createProduct', [
     // validation middleware using express-validator package 
     body('name').notEmpty().withMessage('Name is required'),
     body('price').notEmpty().withMessage('Price is required').isNumeric().withMessage('Price must be a number')
-], validateRequest, authorize, createProduct); // custom middleware to handle validation errors 
+], validateRequest, createProduct); // custom middleware to handle validation errors 
+// ], validateRequest, authorize, createProduct); // custom middleware to handle validation errors 
+
+router.get('/findProducts', findProducts);
+
 
 module.exports = router;
